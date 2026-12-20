@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>মধুমতি কৃষি সমবায় সমিতি লিমিটেড | হাটখোলা বাজার, নেত্রকোণা সদর</title>
-  <meta name="description" content="মধুমতি কৃষি সমবায় সমিতি লিমিটেড, হাটখোলা বাজার, নেত্রকোণা সদর (নিবন্ধন নং ১৬৭)। সদস্য ভর্তি, DPS, FDR ও সহজ শর্তে ঋণ সুবিধা।" />
+  <title>মধুমতী কৃষি সমবায় সমিতি লিমিটেড | হাটখোলা বাজার, নেত্রকোণা সদর</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -12,187 +11,288 @@
     :root {
       --primary: #14532d;
       --primary-light: #166534;
-      --accent: #ca8a04;
-      --bg: #f4f7f5;
-      --card: #ffffff;
+      --accent: #15803d;
+      --bg-soft: #f0fdf4;
       --text: #1f2937;
       --muted: #4b5563;
-      --border: #d1e0d7;
+      --border: #bbf7d0;
+      --white: #ffffff;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: "Hind Siliguri", sans-serif;
-      background: var(--bg);
       color: var(--text);
+      background: var(--white);
       line-height: 1.65;
     }
 
-    /* Header / Navbar */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Nav */
     header {
-      background: var(--primary);
-      color: #fff;
+      background: var(--white);
+      border-bottom: 1px solid #e5e7eb;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
+
     .nav-wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 20px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
     }
-    .brand-title { font-size: 1.2rem; font-weight: 700; }
-    .brand-sub { font-size: 0.85rem; color: #dcfce7; }
-    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.95rem;
+
+    .brand {
+      display: flex;
+      flex-direction: column;
     }
-    nav a:hover { background: rgba(255, 255, 255, 0.14); }
-    .btn-login {
-      background: var(--accent);
-      color: #111827 !important;
+
+    .brand-name {
+      font-size: 19px;
       font-weight: 700;
-      cursor: pointer;
-      border: none;
-      padding: 8px 14px;
+      color: var(--primary);
+    }
+
+    .brand-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
       border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.95rem;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: var(--white);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--primary);
+      border: 1px solid var(--primary);
     }
 
     /* Hero */
     .hero {
-      background: linear-gradient(135deg, #14532d 0%, #166534 65%, #1e7e43 100%);
-      color: #fff;
-      padding: 56px 20px;
+      background: linear-gradient(180deg, var(--bg-soft) 0%, #ffffff 100%);
+      padding: 64px 0 48px;
       text-align: center;
+      border-bottom: 1px solid #dcfce7;
     }
-    .hero-inner { max-width: 820px; margin: 0 auto; }
+
     .badge {
       display: inline-block;
-      background: rgba(250, 204, 21, 0.18);
-      border: 1px solid #facc15;
-      color: #fef08a;
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      margin-bottom: 14px;
-    }
-    .hero h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin-bottom: 12px; }
-    .hero p { color: #ecfdf5; font-size: 1.05rem; margin-bottom: 24px; }
-    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .btn-primary, .btn-outline {
-      text-decoration: none;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 1rem;
-      display: inline-block;
-    }
-    .btn-primary { background: #facc15; color: #111827; }
-    .btn-outline { border: 1.5px solid #fff; color: #fff; }
-
-    /* Sections */
-    .container { max-width: 1120px; margin: 0 auto; padding: 44px 20px; }
-    .section-title {
-      font-size: 1.55rem;
+      background: #dcfce7;
       color: var(--primary);
-      margin-bottom: 8px;
-      text-align: center;
-    }
-    .section-sub {
-      color: var(--muted);
-      text-align: center;
-      margin-bottom: 28px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 16px;
     }
 
-    /* Stats */
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 42px);
+      color: var(--primary);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto 26px;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
-      margin-top: -28px;
-      margin-bottom: 24px;
+      text-align: left;
     }
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-    }
-    .stat-num { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
-    .stat-label { color: var(--muted); font-size: 0.95rem; }
 
-    /* Services */
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 22px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-card span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-title h2 {
+      font-size: 30px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
-    }
-    .card h3 { color: var(--primary-light); margin-bottom: 8px; font-size: 1.15rem; }
-    .card p { color: var(--muted); font-size: 0.96rem; }
 
-    /* Form & Contact */
-    .two-col {
+    .card {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 22px;
+      background: var(--white);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .rules-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 28px;
+    }
+
+    .rules-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .rules-list li {
+      padding-left: 14px;
+      border-left: 4px solid var(--accent);
+    }
+
+    /* Apply & Contact */
+    .apply-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
+      gap: 24px;
+      align-items: start;
     }
-    label { display: block; font-weight: 600; margin-bottom: 6px; margin-top: 12px; }
-    input, select {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 1rem;
-      background: #fff;
+
+    form label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 15px;
     }
-    .submit-btn {
-      margin-top: 16px;
+
+    form input,
+    form select {
       width: 100%;
       padding: 12px;
-      border: none;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
       font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
+      font-size: 15px;
+      margin-bottom: 14px;
     }
-    .submit-btn:hover { background: var(--primary-light); }
 
-    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .contact-links a {
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 9px;
-      font-weight: 700;
-      color: #fff;
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: var(--white);
+      padding: 28px 0;
+      text-align: center;
     }
-    .call-btn { background: #15803d; }
-    .wa-btn { background: #0f766e; }
+
+    footer p {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
 
     /* Modal */
     .modal-backdrop {
@@ -205,196 +305,225 @@
       padding: 16px;
       z-index: 200;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff;
-      border-radius: 14px;
-      max-width: 420px;
-      width: 100%;
-      padding: 24px;
-    }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; }
 
-    footer {
-      background: #0f2e1a;
-      color: #dcfce7;
-      text-align: center;
-      padding: 24px 16px;
-      font-size: 0.92rem;
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      max-width: 480px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 24px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .modal h3 {
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 15px;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="nav-wrap">
-      <div>
-        <div class="brand-title">মধুমতি কৃষি সমবায় সমিতি লিমিটেড</div>
-        <div class="brand-sub">হাটখোলা বাজার, নেত্রকোণা সদর • নিবন্ধন নং: ১৬৭</div>
+    <div class="container nav-wrap">
+      <div class="brand">
+        <span class="brand-name">মধুমতী কৃষি সমবায় সমিতি লিমিটেড</span>
+        <span class="brand-meta">হাটখোলা বাজার, নেত্রকোণা সদর • নিবন্ধন নং: ১৬৭</span>
       </div>
       <nav>
         <a href="#services">সেবাসমূহ</a>
-        <a href="#rules">নিয়মাবলি</a>
+        <a href="#rules">নিয়মাবলি</a>
         <a href="#apply">আবেদন</a>
         <a href="#contact">যোগাযোগ</a>
-        <button class="btn-login" type="button" onclick="openLoginModal()">সদস্য লগইন</button>
+        <button type="button" class="btn btn-outline" id="openPortalBtn">সদস্য লগইন</button>
       </nav>
     </div>
   </header>
 
   <section class="hero">
-    <div class="hero-inner">
-      <div class="badge">📢 নতুন সদস্য ভর্তি চলছে</div>
-      <h1>সঞ্চয়, সহযোগিতা ও উন্নত জীবনের লক্ষ্যে একসাথে</h1>
-      <p>হাটখোলা বাজার, নেত্রকোণা সদরে বিশ্বস্ত সঞ্চয়, DPS, FDR ও সহজ শর্তে ঋণ সেবায় আমরা আপনার পাশে।</p>
+    <div class="container">
+      <span class="badge">📢 নতুন সদস্য ভর্তি চলছে</span>
+      <h1>সঞ্চয় দিয়ে পুঁজি গড়ি, সেই তহবিলে ঋণ ও স্বাবলম্বী হই</h1>
+      <p>
+        হাটখোলা বাজার, নেত্রকোণা সদরে নিয়মিত সঞ্চয়, DPS ও FDR-এর মাধ্যমে সদস্যদের নিজস্ব তহবিল গঠন এবং যাচাই সাপেক্ষে ঋণ সহায়তায় আমরা আপনার পাশে।
+      </p>
       <div class="hero-actions">
-        <a class="btn-primary" href="#apply">অনলাইন আবেদন করুন</a>
-        <a class="btn-outline" href="https://wa.me/8801811699188" target="_blank" rel="noopener">হোয়াটসঅ্যাপে কথা বলুন</a>
+        <a href="#apply" class="btn btn-primary">অনলাইন আবেদন করুন</a>
+        <a href="https://wa.me/8801811699188" target="_blank" rel="noopener" class="btn btn-whatsapp">হোয়াটসঅ্যাপে কথা বলুন</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <strong>১৬৭</strong>
+          <span>নিবন্ধন নম্বর</span>
+        </div>
+        <div class="stat-card">
+          <strong>আগে সঞ্চয়, পরে ঋণ</strong>
+          <span>সদস্যদের নিজস্ব তহবিল-ভিত্তিক ঋণ নীতি</span>
+        </div>
+        <div class="stat-card">
+          <strong>পাসওয়ার্ড-সুরক্ষিত</strong>
+          <span>পাবলিক পেজে ব্যক্তিগত হিসাব প্রকাশ করা হয় না</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="container">
-    <div class="stats">
-      <div class="stat-card">
-        <div class="stat-num">১৬৭</div>
-        <div class="stat-label">নিবন্ধন নম্বর</div>
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>আমাদের সেবাসমূহ (সঞ্চয়-ভিত্তিক ঋণ মডেল)</h2>
+        <p>আগে সঞ্চয় সংগ্রহ ও তহবিল গঠন—তারপর যোগ্যতা ও অনুমোদন সাপেক্ষে ঋণ সহায়তা</p>
       </div>
-      <div class="stat-card">
-        <div class="stat-num">দৈনিক / মাসিক</div>
-        <div class="stat-label">সঞ্চয় ও কিস্তি সুবিধা</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">নিরাপদ</div>
-        <div class="stat-label">পাসওয়ার্ড-সুরক্ষিত হিসাব নীতি</div>
-      </div>
-    </div>
-
-    <section id="services">
-      <h2 class="section-title">আমাদের সেবাসমূহ</h2>
-      <p class="section-sub">সদস্যদের প্রয়োজন অনুযায়ী সহজ ও স্বচ্ছ আর্থিক সেবা</p>
       <div class="grid-3">
         <div class="card">
-          <h3>সদস্য ভর্তি কার্যক্রম</h3>
-          <p>নির্ধারিত পরিচয়পত্র ও প্রাথমিক শেয়ার/ভর্তি ফি সাপেক্ষে নতুন সদস্য নিবন্ধন।</p>
+          <h3>ধাপ ১ — সদস্য ভর্তি ও দৈনিক/মাসিক সঞ্চয় (DPS)</h3>
+          <p>পরিচয়পত্র ও প্রাথমিক ফি সাপেক্ষে ভর্তি। নিয়মিত ক্ষুদ্র সঞ্চয় সমিতির মূল পুঁজি গড়ে তোলে এবং ভবিষ্যতের ঋণ যোগ্যতায় বিবেচিত হয়।</p>
         </div>
         <div class="card">
-          <h3>দৈনিক ও মাসিক সঞ্চয় (DPS)</h3>
-          <p>নিয়মিত ক্ষুদ্র সঞ্চয়ের মাধ্যমে ভবিষ্যতের পুঁজি গঠনের নিরাপদ ব্যবস্থা।</p>
+          <h3>ধাপ ২ — স্থায়ী আমানত (FDR)</h3>
+          <p>নির্ধারিত মেয়াদে এককালীন আমানতের ওপর নির্ধারিত মুনাফা এবং সমিতির তহবিল শক্তিশালী করার ব্যবস্থা।</p>
         </div>
         <div class="card">
-          <h3>স্থায়ী আমানত (FDR)</h3>
-          <p>নির্দিষ্ট মেয়াদে এককালীন আমানতের ওপর আকর্ষণীয় ও নির্ধারিত মুনাফা।</p>
-        </div>
-        <div class="card">
-          <h3>সহজ শর্তে ঋণ সুবিধা</h3>
-          <p>কৃষি, ক্ষুদ্র ব্যবসা ও জরুরি প্রয়োজনে যাচাই সাপেক্ষে দ্রুত ঋণ সহায়তা।</p>
+          <h3>ধাপ ৩ — ঋণ সুবিধা (সঞ্চয়-ভিত্তিক)</h3>
+          <p>সক্রিয় সঞ্চয় রেকর্ড, নির্ধারিত মেয়াদ ও সংগৃহীত তহবিলের সীমা অনুযায়ী কৃষি, ক্ষুদ্র ব্যবসা বা জরুরি প্রয়োজনে যাচাই সাপেক্ষে ঋণ।</p>
         </div>
         <div class="card">
           <h3>বিকাশ / অনলাইন কিস্তি</h3>
-          <p>দূরবর্তী সদস্যদের সুবিধার্থে যাচাইকৃত রেফারেন্সে কিস্তি জমা দেওয়ার সুবিধা।</p>
+          <p>দূরবর্তী সদস্যদের সুবিধার্থে যাচাইকৃত রেফারেন্সে সঞ্চয় ও কিস্তি জমা দেওয়ার সুবিধা।</p>
         </div>
         <div class="card">
           <h3>ব্যক্তিগত হিসাব দেখা</h3>
-          <p>সদস্যদের গোপনীয়তা রক্ষায় আলাদা আইডি ও পিনের মাধ্যমে হিসাব যাচাইয়ের ব্যবস্থা।</p>
+          <p>সদস্যদের গোপনীয়তা রক্ষায় আলাদা আইডি ও পিন/লগইনের মাধ্যমে নিজস্ব হিসাব যাচাইয়ের ব্যবস্থা।</p>
+        </div>
+        <div class="card">
+          <h3>স্বচ্ছ রশিদ ও তদারকি</h3>
+          <p>প্রতিটি জমা, উত্তোলন ও কিস্তির ক্ষেত্রে অফিসিয়াল রশিদ বা নিশ্চিতকরণ সংরক্ষণের নিয়ম।</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="rules" style="margin-top: 44px;">
-      <h2 class="section-title">প্রাথমিক নিয়মাবলি ও গোপনীয়তা</h2>
-      <p class="section-sub">সকল লেনদেন সমিতির নীতিমালা ও সমবায় বিধি অনুযায়ী পরিচালিত</p>
-      <div class="grid-3">
-        <div class="card">
-          <h3>তথ্যের গোপনীয়তা</h3>
-          <p>কোনো সদস্যের সঞ্চয়, ঋণ বা বকেয়া তথ্য পাবলিক পেজে প্রকাশ করা হয় না।</p>
-        </div>
-        <div class="card">
-          <h3>কিস্তি ও জরিমানা</h3>
-          <p>নির্ধারিত তারিখে কিস্তি পরিশোধ বাধ্যতামূলক; বিলম্ব হলে সমিতির নিয়ম প্রযোজ্য।</p>
-        </div>
-        <div class="card">
-          <h3>রশিদ সংরক্ষণ</h3>
-          <p>প্রতিটি জমা ও উত্তোলনের ক্ষেত্রে অফিসিয়াল রশিদ বা নিশ্চিতকরণ সংরক্ষণ করুন।</p>
-        </div>
+  <section id="rules">
+    <div class="container">
+      <div class="section-title">
+        <h2>প্রাথমিক নিয়মাবলি ও গোপনীয়তা</h2>
+        <p>সকল লেনদেন সমিতির নীতিমালা ও সমবায় বিধি অনুযায়ী পরিচালিত</p>
       </div>
-    </section>
+      <div class="rules-box">
+        <ul class="rules-list">
+          <li><strong>ঋণের শর্ত:</strong> সমিতিতে আগে সঞ্চয় সংগ্রহ করা হয়; সংগৃহীত সঞ্চয় তহবিল, সদস্যের সঞ্চয়ের ধারাবাহিকতা, কিস্তি শৃঙ্খলা ও অনুমোদনের ওপর ভিত্তি করে ঋণ দেওয়া হয়।</li>
+          <li><strong>তথ্যের গোপনীয়তা:</strong> কোনো সদস্যের সঞ্চয়, ঋণ বা বকেয়া তথ্য পাবলিক পেজে প্রকাশ করা হয় না।</li>
+          <li><strong>কিস্তি ও জরিমানা:</strong> নির্ধারিত তারিখে কিস্তি পরিশোধ বাধ্যতামূলক; বিলম্ব হলে সমিতির নিয়ম প্রযোজ্য।</li>
+          <li><strong>রশিদ সংরক্ষণ:</strong> প্রতিটি জমা ও উত্তোলনের ক্ষেত্রে অফিসিয়াল রশিদ বা নিশ্চিতকরণ সংরক্ষণ করুন।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <section id="apply" style="margin-top: 44px;">
-      <h2 class="section-title">অনলাইন সদস্য / ঋণ আবেদন ও যোগাযোগ</h2>
-      <p class="section-sub">ফর্ম পূরণ করলে সরাসরি সমিতির WhatsApp নম্বরে আবেদন বার্তা তৈরি হবে</p>
-      <div class="two-col">
+  <section id="apply">
+    <div class="container">
+      <div class="section-title">
+        <h2>অনলাইন সদস্য / ঋণ আবেদন ও যোগাযোগ</h2>
+        <p>ফর্ম পূরণ করলে সরাসরি সমিতির WhatsApp নম্বরে আবেদন বার্তা তৈরি হবে</p>
+      </div>
+      <div class="apply-grid">
         <div class="card">
-          <h3>আবেদন ফর্ম</h3>
-          <form id="applyForm">
+          <form id="whatsappForm">
             <label for="memberName">আপনার নাম</label>
-            <input id="memberName" type="text" required placeholder="পূর্ণ নাম লিখুন" />
+            <input type="text" id="memberName" required placeholder="পূর্ণ নাম লিখুন" />
 
             <label for="memberPhone">মোবাইল নম্বর</label>
-            <input id="memberPhone" type="tel" required placeholder="01XXXXXXXXX" />
+            <input type="tel" id="memberPhone" required placeholder="01XXXXXXXXX" />
 
-            <label for="applyType">আবেদনের ধরন</label>
-            <select id="applyType">
+            <label for="requestType">আবেদনের ধরন</label>
+            <select id="requestType">
               <option value="নতুন সদস্য ভর্তি">নতুন সদস্য ভর্তি</option>
-              <option value="সঞ্চয় হিসাব খোলা">সঞ্চয় হিসাব খোলা</option>
-              <option value="ঋণের জন্য আবেদন">ঋণের জন্য আবেদন</option>
+              <option value="সঞ্চয় হিসাব খোলা">সঞ্চয় হিসাব খোলা</option>
+              <option value="ঋণের জন্য আবেদন">ঋণের জন্য আবেদন (সঞ্চয়-ভিত্তিক)</option>
             </select>
 
-            <button class="submit-btn" type="submit">WhatsApp-এ আবেদন পাঠান</button>
+            <button type="submit" class="btn btn-whatsapp" style="width: 100%;">WhatsApp-এ আবেদন পাঠান</button>
           </form>
         </div>
 
         <div class="card" id="contact">
           <h3>অফিস ঠিকানা ও যোগাযোগ</h3>
-          <p><strong>ঠিকানা:</strong> হাটখোলা বাজার, নেত্রকোণা সদর</p>
-          <p><strong>মোবাইল:</strong> 01811699188</p>
-          <p><strong>অফিস সময়:</strong> শনি – বৃহস্পতি, সকাল ৯টা থেকে রাত ৮টা</p>
-          <div class="contact-links">
-            <a class="call-btn" href="tel:01811699188">📞 সরাসরি কল করুন</a>
-            <a class="wa-btn" href="https://wa.me/8801811699188" target="_blank" rel="noopener">💬 হোয়াটসঅ্যাপ</a>
+          <p style="margin-bottom: 10px;"><strong>ঠিকানা:</strong> হাটখোলা বাজার, নেত্রকোণা সদর</p>
+          <p style="margin-bottom: 10px;"><strong>মোবাইল:</strong> 01811699188</p>
+          <p style="margin-bottom: 18px;"><strong>অফিস সময়:</strong> শনি – বৃহস্পতি, সকাল ৯টা থেকে রাত ৮টা</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="tel:01811699188" class="btn btn-primary">📞 সরাসরি কল করুন</a>
+            <a href="https://wa.me/8801811699188" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 হোয়াটসঅ্যাপ</a>
           </div>
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
-  <!-- Member Portal Modal -->
-  <div class="modal-backdrop" id="loginModal" aria-hidden="true">
+  <footer>
+    <div class="container">
+      <p>নিবন্ধন নং ১৬৭ | হাটখোলা বাজার, নেত্রকোণা সদর | মোবাইল: 01811699188</p>
+      <p style="opacity: 0.9;">© ২০২৬ মধুমতী কৃষি সমবায় সমিতি লিমিটেড | সর্বস্বত্ব সংরক্ষিত</p>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="portalModal" aria-hidden="true">
     <div class="modal">
-      <div class="modal-top">
-        <h3>সদস্য হিসাব পোর্টাল</h3>
-        <button class="close-btn" type="button" onclick="closeLoginModal()">&times;</button>
-      </div>
-      <p style="color: var(--muted); font-size: 0.95rem;">
-        সদস্যদের হিসাব (সঞ্চয়, ঋণ, কিস্তি) নিরাপদে দেখার জন্য আলাদা Google Apps Script বা সফটওয়্যার পোর্টাল লিংক এখানে যুক্ত করতে হবে।
+      <button type="button" class="modal-close" id="closePortalBtn" aria-label="বন্ধ করুন">&times;</button>
+      <h3>সদস্য হিসাব পোর্টাল</h3>
+      <p>
+        সদস্যদের হিসাব (সঞ্চয়, ঋণ, কিস্তি) নিরাপদে দেখার জন্য আলাদা পাসওয়ার্ড-সুরক্ষিত Google Apps Script বা সফটওয়্যার পোর্টাল লিংক প্রস্তুত হলে এখানে যুক্ত করুন। আপাতত লগইন আইডির জন্য অফিসে যোগাযোগ করুন।
       </p>
-      <a class="submit-btn" style="display:block; text-align:center; text-decoration:none;" href="https://wa.me/8801811699188?text=%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%B9%E0%A6%BF%E0%A6%B8%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%B0%20%E0%A6%B2%E0%A6%97%E0%A6%87%E0%A6%A8%20%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener">
-        লগইন আইডির জন্য যোগাযোগ করুন
-      </a>
+      <a href="https://wa.me/8801811699188?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%B8%E0%A6%A6%E0%A6%B8%E0%A7%8D%E0%A6%AF%20%E0%A6%B9%E0%A6%BF%E0%A6%B8%E0%A6%BE%E0%A6%AC%20%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B0%20%E0%A6%B2%E0%A6%97%E0%A6%87%E0%A6%A8%20%E0%A6%86%E0%A6%87%E0%A6%A1%E0%A6%BF%E0%A6%B0%20%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener" class="btn btn-whatsapp">লগইন আইডির জন্য যোগাযোগ করুন</a>
     </div>
   </div>
 
-  <footer>
-    © ২০২৬ মধুমতি কৃষি সমবায় সমিতি লিমিটেড | সর্বস্বত্ব সংরক্ষিত
-  </footer>
-
   <script>
-    const loginModal = document.getElementById("loginModal");
-    function openLoginModal() { loginModal.classList.add("open"); }
-    function closeLoginModal() { loginModal.classList.remove("open"); }
-    loginModal.addEventListener("click", (e) => {
-      if (e.target === loginModal) closeLoginModal();
+    const portalModal = document.getElementById("portalModal");
+    document.getElementById("openPortalBtn").addEventListener("click", () => {
+      portalModal.classList.add("open");
+      portalModal.setAttribute("aria-hidden", "false");
     });
 
-    document.getElementById("applyForm").addEventListener("submit", (e) => {
+    document.getElementById("closePortalBtn").addEventListener("click", () => {
+      portalModal.classList.remove("open");
+      portalModal.setAttribute("aria-hidden", "true");
+    });
+
+    portalModal.addEventListener("click", (e) => {
+      if (e.target === portalModal) {
+        portalModal.classList.remove("open");
+        portalModal.setAttribute("aria-hidden", "true");
+      }
+    });
+
+    document.getElementById("whatsappForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("memberName").value.trim();
       const phone = document.getElementById("memberPhone").value.trim();
-      const type = document.getElementById("applyType").value;
-      const text = encodeURIComponent(
-        `আসসালামু আলাইকুম, মধুমতি কৃষি সমবায় সমিতি লিমিটেড।\nনাম: ${name}\nমোবাইল: ${phone}\nআবেদনের ধরন: ${type}`
-      );
-      window.open(`https://wa.me/8801811699188?text=${text}`, "_blank", "noopener");
+      const type = document.getElementById("requestType").value;
+      const text = `মধুমতী কৃষি সমবায় সমিতি লিমিটেড\nআবেদনের ধরন: ${type}\nনাম: ${name}\nমোবাইল: ${phone}`;
+      const url = `https://wa.me/8801811699188?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener");
     });
   </script>
 </body>
