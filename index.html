@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>মধুমতী কৃষি সমবায় সমিতি লিমিটেড | হাটখোলা বাজার, নেত্রকোণা সদর</title>
+  <meta name="description" content="মধুমতী কৃষি সমবায় সমিতি লিমিটেড (নিবন্ধন নং ১৬৭), হাটখোলা বাজার, নেত্রকোণা সদর। সদস্যদের নিজস্ব সঞ্চয়, DPS ও FDR-ভিত্তিক তহবিল ও ঋণ সহায়তা।" />
+  <meta name="robots" content="index, follow" />
+  <title>মধুমতী কৃষি সমবায় সমিতি লিমিটেড | হাটখোলা বাজার, নেত্রকোণা সদর</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -255,6 +257,28 @@
       border-left: 4px solid var(--accent);
     }
 
+    .docs-box {
+      margin-top: 20px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .docs-box h3 {
+      color: var(--primary);
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .docs-list {
+      padding-left: 20px;
+      color: var(--text);
+      display: grid;
+      gap: 6px;
+      font-size: 15px;
+    }
+
     /* Apply & Contact */
     .apply-grid {
       display: grid;
@@ -336,8 +360,18 @@
 
     .modal p {
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       font-size: 15px;
+    }
+
+    .status-result {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      display: none;
     }
   </style>
 </head>
@@ -345,15 +379,15 @@
   <header>
     <div class="container nav-wrap">
       <div class="brand">
-        <span class="brand-name">মধুমতী কৃষি সমবায় সমিতি লিমিটেড</span>
+        <span class="brand-name">মধুমতী কৃষি সমবায় সমিতি লিমিটেড</span>
         <span class="brand-meta">হাটখোলা বাজার, নেত্রকোণা সদর • নিবন্ধন নং: ১৬৭</span>
       </div>
       <nav>
         <a href="#services">সেবাসমূহ</a>
-        <a href="#rules">নিয়মাবলি</a>
+        <a href="#rules">নিয়মাবলি</a>
         <a href="#apply">আবেদন</a>
         <a href="#contact">যোগাযোগ</a>
-        <button type="button" class="btn btn-outline" id="openPortalBtn">সদস্য লগইন</button>
+        <button type="button" class="btn btn-outline" id="openPortalBtn">আবেদন / সদস্য যাচাই</button>
       </nav>
     </div>
   </header>
@@ -361,13 +395,14 @@
   <section class="hero">
     <div class="container">
       <span class="badge">📢 নতুন সদস্য ভর্তি চলছে</span>
-      <h1>সঞ্চয় দিয়ে পুঁজি গড়ি, সেই তহবিলে ঋণ ও স্বাবলম্বী হই</h1>
+      <h1>সঞ্চয় দিয়ে পুঁজি গড়ি, সেই তহবিলে ঋণ ও স্বাবলম্বী হই</h1>
       <p>
-        হাটখোলা বাজার, নেত্রকোণা সদরে নিয়মিত সঞ্চয়, DPS ও FDR-এর মাধ্যমে সদস্যদের নিজস্ব তহবিল গঠন এবং যাচাই সাপেক্ষে ঋণ সহায়তায় আমরা আপনার পাশে।
+        হাটখোলা বাজার, নেত্রকোণা সদরে নিয়মিত সঞ্চয়, DPS ও FDR-এর মাধ্যমে সদস্যদের নিজস্ব তহবিল গঠন এবং যাচাই সাপেক্ষে ঋণ সহায়তায় আমরা আপনার পাশে।
       </p>
       <div class="hero-actions">
         <a href="#apply" class="btn btn-primary">অনলাইন আবেদন করুন</a>
-        <a href="https://wa.me/8801811699188" target="_blank" rel="noopener" class="btn btn-whatsapp">হোয়াটসঅ্যাপে কথা বলুন</a>
+        <a href="member-form.html" class="btn btn-outline">ভর্তি ফর্ম দেখুন</a>
+        <a href="https://wa.me/8801811699188" target="_blank" rel="noopener" class="btn btn-whatsapp">হোয়াটসঅ্যাপে কথা বলুন</a>
       </div>
 
       <div class="stats">
@@ -376,12 +411,12 @@
           <span>নিবন্ধন নম্বর</span>
         </div>
         <div class="stat-card">
-          <strong>আগে সঞ্চয়, পরে ঋণ</strong>
+          <strong>আগে সঞ্চয়, পরে ঋণ</strong>
           <span>সদস্যদের নিজস্ব তহবিল-ভিত্তিক ঋণ নীতি</span>
         </div>
         <div class="stat-card">
-          <strong>পাসওয়ার্ড-সুরক্ষিত</strong>
-          <span>পাবলিক পেজে ব্যক্তিগত হিসাব প্রকাশ করা হয় না</span>
+          <strong>পাসওয়ার্ড-সুরক্ষিত</strong>
+          <span>পাবলিক পেজে ব্যক্তিগত হিসাব প্রকাশ করা হয় না</span>
         </div>
       </div>
     </div>
@@ -390,33 +425,33 @@
   <section id="services">
     <div class="container">
       <div class="section-title">
-        <h2>আমাদের সেবাসমূহ (সঞ্চয়-ভিত্তিক ঋণ মডেল)</h2>
-        <p>আগে সঞ্চয় সংগ্রহ ও তহবিল গঠন—তারপর যোগ্যতা ও অনুমোদন সাপেক্ষে ঋণ সহায়তা</p>
+        <h2>আমাদের সেবাসমূহ (সঞ্চয়-ভিত্তিক ঋণ মডেল)</h2>
+        <p>আগে সঞ্চয় সংগ্রহ ও তহবিল গঠন—তারপর যোগ্যতা ও অনুমোদন সাপেক্ষে ঋণ সহায়তা</p>
       </div>
       <div class="grid-3">
         <div class="card">
-          <h3>ধাপ ১ — সদস্য ভর্তি ও দৈনিক/মাসিক সঞ্চয় (DPS)</h3>
-          <p>পরিচয়পত্র ও প্রাথমিক ফি সাপেক্ষে ভর্তি। নিয়মিত ক্ষুদ্র সঞ্চয় সমিতির মূল পুঁজি গড়ে তোলে এবং ভবিষ্যতের ঋণ যোগ্যতায় বিবেচিত হয়।</p>
+          <h3>ধাপ ১ — সদস্য ভর্তি ও দৈনিক/মাসিক সঞ্চয় (DPS)</h3>
+          <p>পরিচয়পত্র ও প্রাথমিক ফি সাপেক্ষে ভর্তি। নিয়মিত ক্ষুদ্র সঞ্চয় সমিতির মূল পুঁজি গড়ে তোলে এবং ভবিষ্যতের ঋণ যোগ্যতায় বিবেচিত হয়।</p>
         </div>
         <div class="card">
-          <h3>ধাপ ২ — স্থায়ী আমানত (FDR)</h3>
-          <p>নির্ধারিত মেয়াদে এককালীন আমানতের ওপর নির্ধারিত মুনাফা এবং সমিতির তহবিল শক্তিশালী করার ব্যবস্থা।</p>
+          <h3>ধাপ ২ — স্থায়ী আমানত (FDR)</h3>
+          <p>নির্ধারিত মেয়াদে এককালীন আমানতের ওপর নির্ধারিত মুনাফা এবং সমিতির তহবিল শক্তিশালী করার ব্যবস্থা।</p>
         </div>
         <div class="card">
-          <h3>ধাপ ৩ — ঋণ সুবিধা (সঞ্চয়-ভিত্তিক)</h3>
-          <p>সক্রিয় সঞ্চয় রেকর্ড, নির্ধারিত মেয়াদ ও সংগৃহীত তহবিলের সীমা অনুযায়ী কৃষি, ক্ষুদ্র ব্যবসা বা জরুরি প্রয়োজনে যাচাই সাপেক্ষে ঋণ।</p>
+          <h3>ধাপ ৩ — ঋণ সুবিধা (সঞ্চয়-ভিত্তিক)</h3>
+          <p>সক্রিয় সঞ্চয় রেকর্ড, নির্ধারিত মেয়াদ ও সংগৃহীত তহবিলের সীমা অনুযায়ী কৃষি, ক্ষুদ্র ব্যবসা বা জরুরি প্রয়োজনে যাচাই সাপেক্ষে ঋণ।</p>
         </div>
         <div class="card">
           <h3>বিকাশ / অনলাইন কিস্তি</h3>
-          <p>দূরবর্তী সদস্যদের সুবিধার্থে যাচাইকৃত রেফারেন্সে সঞ্চয় ও কিস্তি জমা দেওয়ার সুবিধা।</p>
+          <p>দূরবর্তী সদস্যদের সুবিধার্থে যাচাইকৃত রেফারেন্সে সঞ্চয় ও কিস্তি জমা দেওয়ার সুবিধা।</p>
         </div>
         <div class="card">
           <h3>ব্যক্তিগত হিসাব দেখা</h3>
-          <p>সদস্যদের গোপনীয়তা রক্ষায় আলাদা আইডি ও পিন/লগইনের মাধ্যমে নিজস্ব হিসাব যাচাইয়ের ব্যবস্থা।</p>
+          <p>সদস্যদের গোপনীয়তা রক্ষায় আলাদা আইডি ও পিন/লগইনের মাধ্যমে নিজস্ব হিসাব যাচাইয়ের ব্যবস্থা।</p>
         </div>
         <div class="card">
           <h3>স্বচ্ছ রশিদ ও তদারকি</h3>
-          <p>প্রতিটি জমা, উত্তোলন ও কিস্তির ক্ষেত্রে অফিসিয়াল রশিদ বা নিশ্চিতকরণ সংরক্ষণের নিয়ম।</p>
+          <p>প্রতিটি জমা, উত্তোলন ও কিস্তির ক্ষেত্রে অফিসিয়াল রশিদ বা নিশ্চিতকরণ সংরক্ষণের নিয়ম।</p>
         </div>
       </div>
     </div>
@@ -425,16 +460,26 @@
   <section id="rules">
     <div class="container">
       <div class="section-title">
-        <h2>প্রাথমিক নিয়মাবলি ও গোপনীয়তা</h2>
-        <p>সকল লেনদেন সমিতির নীতিমালা ও সমবায় বিধি অনুযায়ী পরিচালিত</p>
+        <h2>প্রাথমিক নিয়মাবলি ও গোপনীয়তা</h2>
+        <p>সকল লেনদেন সমিতির নীতিমালা ও সমবায় বিধি অনুযায়ী পরিচালিত</p>
       </div>
       <div class="rules-box">
         <ul class="rules-list">
-          <li><strong>ঋণের শর্ত:</strong> সমিতিতে আগে সঞ্চয় সংগ্রহ করা হয়; সংগৃহীত সঞ্চয় তহবিল, সদস্যের সঞ্চয়ের ধারাবাহিকতা, কিস্তি শৃঙ্খলা ও অনুমোদনের ওপর ভিত্তি করে ঋণ দেওয়া হয়।</li>
-          <li><strong>তথ্যের গোপনীয়তা:</strong> কোনো সদস্যের সঞ্চয়, ঋণ বা বকেয়া তথ্য পাবলিক পেজে প্রকাশ করা হয় না।</li>
-          <li><strong>কিস্তি ও জরিমানা:</strong> নির্ধারিত তারিখে কিস্তি পরিশোধ বাধ্যতামূলক; বিলম্ব হলে সমিতির নিয়ম প্রযোজ্য।</li>
-          <li><strong>রশিদ সংরক্ষণ:</strong> প্রতিটি জমা ও উত্তোলনের ক্ষেত্রে অফিসিয়াল রশিদ বা নিশ্চিতকরণ সংরক্ষণ করুন।</li>
+          <li><strong>ঋণের শর্ত:</strong> সমিতিতে আগে সঞ্চয় সংগ্রহ করা হয়; সংগৃহীত সঞ্চয় তহবিল, সদস্যের সঞ্চয়ের ধারাবাহিকতা, কিস্তি শৃঙ্খলা ও অনুমোদনের ওপর ভিত্তি করে ঋণ দেওয়া হয়।</li>
+          <li><strong>তথ্যের গোপনীয়তা:</strong> কোনো সদস্যের সঞ্চয়, ঋণ বা বকেয়া তথ্য পাবলিক পেজে প্রকাশ করা হয় না।</li>
+          <li><strong>কিস্তি ও জরিমানা:</strong> নির্ধারিত তারিখে কিস্তি পরিশোধ বাধ্যতামূলক; বিলম্ব হলে সমিতির নিয়ম প্রযোজ্য।</li>
+          <li><strong>রশিদ সংরক্ষণ:</strong> প্রতিটি জমা ও উত্তোলনের ক্ষেত্রে অফিসিয়াল রশিদ বা নিশ্চিতকরণ সংরক্ষণ করুন।</li>
         </ul>
+
+        <div class="docs-box">
+          <h3>সদস্য ভর্তির প্রয়োজনীয় কাগজপত্র</h3>
+          <ul class="docs-list">
+            <li>জাতীয় পরিচয়পত্র (NID) বা জন্মনিবন্ধনের কপি</li>
+            <li>সদ্য তোলা পাসপোর্ট সাইজ ছবি (২ কপি)</li>
+            <li>নমিনির জাতীয় পরিচয়পত্রের কপি ও ছবি</li>
+            <li>নির্ধারিত প্রাথমিক ভর্তি ফি ও প্রথম সঞ্চয় জমা</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -443,7 +488,7 @@
     <div class="container">
       <div class="section-title">
         <h2>অনলাইন সদস্য / ঋণ আবেদন ও যোগাযোগ</h2>
-        <p>ফর্ম পূরণ করলে সরাসরি সমিতির WhatsApp নম্বরে আবেদন বার্তা তৈরি হবে</p>
+        <p>ফর্ম পূরণ করলে তথ্য সংরক্ষণ (Apps Script যুক্ত থাকলে) ও WhatsApp বার্তা তৈরি হবে</p>
       </div>
       <div class="apply-grid">
         <div class="card">
@@ -457,8 +502,8 @@
             <label for="requestType">আবেদনের ধরন</label>
             <select id="requestType">
               <option value="নতুন সদস্য ভর্তি">নতুন সদস্য ভর্তি</option>
-              <option value="সঞ্চয় হিসাব খোলা">সঞ্চয় হিসাব খোলা</option>
-              <option value="ঋণের জন্য আবেদন">ঋণের জন্য আবেদন (সঞ্চয়-ভিত্তিক)</option>
+              <option value="সঞ্চয় হিসাব খোলা">সঞ্চয় হিসাব খোলা</option>
+              <option value="ঋণের জন্য আবেদন">ঋণের জন্য আবেদন (সঞ্চয়-ভিত্তিক)</option>
             </select>
 
             <button type="submit" class="btn btn-whatsapp" style="width: 100%;">WhatsApp-এ আবেদন পাঠান</button>
@@ -469,10 +514,11 @@
           <h3>অফিস ঠিকানা ও যোগাযোগ</h3>
           <p style="margin-bottom: 10px;"><strong>ঠিকানা:</strong> হাটখোলা বাজার, নেত্রকোণা সদর</p>
           <p style="margin-bottom: 10px;"><strong>মোবাইল:</strong> 01811699188</p>
-          <p style="margin-bottom: 18px;"><strong>অফিস সময়:</strong> শনি – বৃহস্পতি, সকাল ৯টা থেকে রাত ৮টা</p>
+          <p style="margin-bottom: 18px;"><strong>অফিস সময়:</strong> শনি – বৃহস্পতি, সকাল ৯টা থেকে রাত ৮টা</p>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
             <a href="tel:01811699188" class="btn btn-primary">📞 সরাসরি কল করুন</a>
-            <a href="https://wa.me/8801811699188" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 হোয়াটসঅ্যাপ</a>
+            <a href="https://wa.me/8801811699188" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 হোয়াটসঅ্যাপ</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E0%A6%B9%E0%A6%BE%E0%A6%9F%E0%A6%96%E0%A7%8B%E0%A6%B2%E0%A6%BE+%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0+%E0%A6%A8%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A7%8B%E0%A6%A3%E0%A6%BE+%E0%A6%B8%E0%A6%A6%E0%A6%B0" target="_blank" rel="noopener" class="btn btn-outline">📍 গুগল ম্যাপ</a>
           </div>
         </div>
       </div>
@@ -482,22 +528,28 @@
   <footer>
     <div class="container">
       <p>নিবন্ধন নং ১৬৭ | হাটখোলা বাজার, নেত্রকোণা সদর | মোবাইল: 01811699188</p>
-      <p style="opacity: 0.9;">© ২০২৬ মধুমতী কৃষি সমবায় সমিতি লিমিটেড | সর্বস্বত্ব সংরক্ষিত</p>
+      <p style="opacity: 0.9;">© ২০২৬ মধুমতী কৃষি সমবায় সমিতি লিমিটেড | সর্বস্বত্ব সংরক্ষিত</p>
     </div>
   </footer>
 
   <div class="modal-backdrop" id="portalModal" aria-hidden="true">
     <div class="modal">
       <button type="button" class="modal-close" id="closePortalBtn" aria-label="বন্ধ করুন">&times;</button>
-      <h3>সদস্য হিসাব পোর্টাল</h3>
-      <p>
-        সদস্যদের হিসাব (সঞ্চয়, ঋণ, কিস্তি) নিরাপদে দেখার জন্য আলাদা পাসওয়ার্ড-সুরক্ষিত Google Apps Script বা সফটওয়্যার পোর্টাল লিংক প্রস্তুত হলে এখানে যুক্ত করুন। আপাতত লগইন আইডির জন্য অফিসে যোগাযোগ করুন।
-      </p>
-      <a href="https://wa.me/8801811699188?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%B8%E0%A6%A6%E0%A6%B8%E0%A7%8D%E0%A6%AF%20%E0%A6%B9%E0%A6%BF%E0%A6%B8%E0%A6%BE%E0%A6%AC%20%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B0%20%E0%A6%B2%E0%A6%97%E0%A6%87%E0%A6%A8%20%E0%A6%86%E0%A6%87%E0%A6%A1%E0%A6%BF%E0%A6%B0%20%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener" class="btn btn-whatsapp">লগইন আইডির জন্য যোগাযোগ করুন</a>
+      <h3>আবেদন স্ট্যাটাস ও সদস্য যাচাই</h3>
+      <p>আবেদনের অবস্থা (Pending / Approved) বা অনুমোদিত ফর্ম লিংক যাচাই করতে মোবাইল নম্বর দিন।</p>
+      <form id="statusCheckForm">
+        <label for="checkPhone">মোবাইল নম্বর</label>
+        <input type="tel" id="checkPhone" required placeholder="01XXXXXXXXX" />
+        <button type="submit" class="btn btn-primary" style="width: 100%;">স্ট্যাটাস যাচাই করুন</button>
+      </form>
+      <div class="status-result" id="statusResult"></div>
     </div>
   </div>
 
   <script>
+    // আপনার Google Apps Script Web App URL প্রস্তুত হলে নিচে বসান
+    const APPS_SCRIPT_URL = "";
+
     const portalModal = document.getElementById("portalModal");
     document.getElementById("openPortalBtn").addEventListener("click", () => {
       portalModal.classList.add("open");
@@ -521,9 +573,47 @@
       const name = document.getElementById("memberName").value.trim();
       const phone = document.getElementById("memberPhone").value.trim();
       const type = document.getElementById("requestType").value;
-      const text = `মধুমতী কৃষি সমবায় সমিতি লিমিটেড\nআবেদনের ধরন: ${type}\nনাম: ${name}\nমোবাইল: ${phone}`;
+
+      if (APPS_SCRIPT_URL) {
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, phone, type })
+        }).catch(() => {});
+      }
+
+      const text = `মধুমতী কৃষি সমবায় সমিতি লিমিটেড\nআবেদনের ধরন: ${type}\nনাম: ${name}\nমোবাইল: ${phone}`;
       const url = `https://wa.me/8801811699188?text=${encodeURIComponent(text)}`;
       window.open(url, "_blank", "noopener");
+    });
+
+    document.getElementById("statusCheckForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const phone = document.getElementById("checkPhone").value.trim();
+      const resultBox = document.getElementById("statusResult");
+      resultBox.style.display = "block";
+
+      if (!APPS_SCRIPT_URL) {
+        resultBox.innerHTML = "অনলাইন স্ট্যাটাস পোর্টাল এখনো যুক্ত করা হয়নি। অনুমোদন বা ফর্মের তথ্যের জন্য <strong>01811699188</strong> নম্বরে যোগাযোগ করুন।";
+        return;
+      }
+
+      resultBox.innerHTML = "যাচাই করা হচ্ছে...";
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?phone=${encodeURIComponent(phone)}`);
+        const data = await res.json();
+        if (data.status === "not_found") {
+          resultBox.innerHTML = "এই নম্বরে কোনো আবেদন পাওয়া যায়নি।";
+        } else {
+          const linkHtml = data.formLink
+            ? `<br><a href="${data.formLink}" target="_blank" rel="noopener">অনুমোদিত ফর্ম খুলুন</a>`
+            : "";
+          resultBox.innerHTML = `<strong>নাম:</strong> ${data.name}<br><strong>অবস্থা:</strong> ${data.status}<br><strong>সদস্য আইডি:</strong> ${data.memberId || "প্রযোজ্য নয়"}${linkHtml}`;
+        }
+      } catch (err) {
+        resultBox.innerHTML = "তথ্য যাচাই করা যায়নি। অনুগ্রহ করে অফিসে যোগাযোগ করুন।";
+      }
     });
   </script>
 </body>
