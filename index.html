@@ -1,3 +1,49 @@
+avaScript
+function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    new Date(),
+    data.name || "",
+    data.phone || "",
+    data.type || "",
+    "Pending",
+    "",
+    ""
+  ]);
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "success" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  const phone = (e.parameter.phone || "").trim();
+  if (!phone) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ error: "মোবাইল নম্বর দিন" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const rows = sheet.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    if (String(rows[i][2]).trim() === phone) {
+      return ContentService
+        .createTextOutput(JSON.stringify({
+          name: rows[i][1],
+          type: rows[i][3],
+          status: rows[i][4],
+          memberId: rows[i][5],
+          formLink: rows[i][6]
+        }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "not_found" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+২. index.html কোড (GitHub রিপোজিটরিতে পুরোনো কোড বদলে বসান)
+HTML
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -44,7 +90,6 @@
       padding: 0 20px;
     }
 
-    /* Header & Nav */
     header {
       background: var(--white);
       border-bottom: 1px solid #e5e7eb;
@@ -128,7 +173,6 @@
       border: 1px solid var(--primary);
     }
 
-    /* Hero */
     .hero {
       background: linear-gradient(180deg, var(--bg-soft) 0%, #ffffff 100%);
       padding: 64px 0 48px;
@@ -195,7 +239,6 @@
       color: var(--muted);
     }
 
-    /* Sections */
     section {
       padding: 56px 0;
     }
@@ -279,7 +322,6 @@
       font-size: 15px;
     }
 
-    /* Apply & Contact */
     .apply-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -305,7 +347,6 @@
       margin-bottom: 14px;
     }
 
-    /* Footer */
     footer {
       background: var(--primary);
       color: var(--white);
@@ -318,7 +359,6 @@
       margin-bottom: 6px;
     }
 
-    /* Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -488,7 +528,7 @@
     <div class="container">
       <div class="section-title">
         <h2>অনলাইন সদস্য / ঋণ আবেদন ও যোগাযোগ</h2>
-        <p>ফর্ম পূরণ করলে তথ্য সংরক্ষণ (Apps Script যুক্ত থাকলে) ও WhatsApp বার্তা তৈরি হবে</p>
+        <p>ফর্ম পূরণ করলে সরাসরি সমিতির WhatsApp নম্বরে আপনার আবেদন বার্তা তৈরি হবে</p>
       </div>
       <div class="apply-grid">
         <div class="card">
@@ -547,7 +587,7 @@
   </div>
 
   <script>
-    // আপনার Google Apps Script Web App URL প্রস্তুত হলে নিচে বসান
+    // Deploy করার পর পাওয়া Web App URL নিচে বসান
     const APPS_SCRIPT_URL = "";
 
     const portalModal = document.getElementById("portalModal");
@@ -616,5 +656,146 @@
       }
     });
   </script>
+</body>
+</html>
+৩. member-form.html কোড (GitHub-এ নতুন ফাইল হিসেবে যুক্ত করুন)
+HTML
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সদস্য অনুমোদন ও ভর্তি ফর্ম | মধুমতী কৃষি সমবায় সমিতি লিমিটেড</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Hind Siliguri", sans-serif;
+      background: #f3f4f6;
+      padding: 24px;
+      color: #111827;
+    }
+    .sheet {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid #14532d;
+      border-radius: 8px;
+      padding: 32px;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #14532d;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+    .header h1 {
+      color: #14532d;
+      font-size: 26px;
+      margin: 0 0 4px;
+    }
+    .header p {
+      margin: 2px 0;
+      font-size: 14px;
+      color: #374151;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 14px;
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 700;
+      border-radius: 999px;
+      font-size: 15px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .field {
+      border-bottom: 1px dashed #6b7280;
+      padding: 6px 2px;
+      font-size: 15px;
+    }
+    .field strong {
+      color: #14532d;
+    }
+    .note {
+      background: #f0fdf4;
+      border-left: 4px solid #15803d;
+      padding: 12px 14px;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+    .signatures {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 48px;
+      text-align: center;
+      font-size: 14px;
+    }
+    .sig-box {
+      width: 200px;
+      border-top: 1px solid #111827;
+      padding-top: 6px;
+    }
+    .print-btn {
+      display: block;
+      margin: 0 auto 16px;
+      padding: 10px 22px;
+      background: #14532d;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-btn { display: none; }
+      .sheet { border: 2px solid #14532d; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">প্রিন্ট / PDF সংরক্ষণ করুন</button>
+  <div class="sheet">
+    <div class="header">
+      <h1>মধুমতী কৃষি সমবায় সমিতি লিমিটেড</h1>
+      <p>হাটখোলা বাজার, নেত্রকোণা সদর • নিবন্ধন নং: ১৬৭</p>
+      <p>মোবাইল: 01811699188 | অফিস সময়: শনি – বৃহস্পতি, সকাল ৯টা – রাত ৮টা</p>
+      <span class="badge">সদস্য অনুমোদন ও ভর্তি ফর্ম</span>
+    </div>
+
+    <div class="row">
+      <div class="field"><strong>সদস্য আইডি:</strong> ______________________</div>
+      <div class="field"><strong>অনুমোদনের তারিখ:</strong> ____ / ____ / ২০২৬</div>
+    </div>
+    <div class="row">
+      <div class="field"><strong>সদস্যের পূর্ণ নাম:</strong> ____________________</div>
+      <div class="field"><strong>মোবাইল নম্বর:</strong> ______________________</div>
+    </div>
+    <div class="row">
+      <div class="field"><strong>পিতা / স্বামীর নাম:</strong> __________________</div>
+      <div class="field"><strong>জাতীয় পরিচয়পত্র (NID):</strong> _____________</div>
+    </div>
+    <div class="row">
+      <div class="field"><strong>আবেদনের ধরন:</strong> ☐ সদস্য ভর্তি ☐ DPS ☐ FDR</div>
+      <div class="field"><strong>প্রাথমিক সঞ্চয় / ফি:</strong> __________________ টাকা</div>
+    </div>
+    <div class="field" style="margin-bottom: 14px;"><strong>স্থায়ী ঠিকানা:</strong> __________________________________________________________________</div>
+
+    <div class="note">
+      <strong>গুরুত্বপূর্ণ শর্তাবলি:</strong> সমিতিতে আগে সঞ্চয় সংগ্রহ ও তহবিল গঠন করা হয়; সংগৃহীত সঞ্চয় তহবিল, সঞ্চয়ের ধারাবাহিকতা, কিস্তি শৃঙ্খলা ও অনুমোদনের ভিত্তিতে ঋণ দেওয়া হয়। প্রতিটি জমা ও উত্তোলনের অফিসিয়াল রশিদ সংরক্ষণ করা বাধ্যতামূলক।
+    </div>
+
+    <div class="signatures">
+      <div class="sig-box">সদস্যের স্বাক্ষর</div>
+      <div class="sig-box">অনুমোদনকারীর স্বাক্ষর ও সিল</div>
+    </div>
+  </div>
 </body>
 </html>
