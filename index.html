@@ -34,8 +34,10 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      overflow-x: hidden;
     }
 
+    /* Navigation */
     nav {
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
@@ -103,6 +105,7 @@
       font-weight: 600;
     }
 
+    /* Hero Section */
     .hero {
       background: linear-gradient(135deg, #0f3f22 0%, #14532d 55%, #166534 100%);
       color: #ffffff;
@@ -176,6 +179,7 @@
       font-weight: 600;
     }
 
+    /* Container & Stats */
     .container {
       max-width: 1100px;
       margin: 0 auto;
@@ -232,6 +236,7 @@
       margin: 0 auto;
     }
 
+    /* Cards & Steps */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -315,13 +320,14 @@
       margin-bottom: 0.25rem;
     }
 
+    /* Form Section */
     .form-wrapper {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 2rem;
       box-shadow: var(--shadow);
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
     }
 
@@ -329,7 +335,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1rem;
     }
 
@@ -351,6 +357,65 @@
       color: var(--text);
     }
 
+    .amount-box {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .toggle-card-btn {
+      padding: 0.78rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--primary);
+      background: #e8f5ec;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .saving-card-panel {
+      display: block;
+      background: #f3f7f4;
+      border: 1px solid #c8dfd0;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .saving-card-panel.closed {
+      display: none;
+    }
+
+    .saving-card-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    .saving-presets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .saving-preset {
+      padding: 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .saving-preset.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
     .form-actions {
       display: flex;
       gap: 0.75rem;
@@ -369,6 +434,7 @@
       font-size: 1.02rem;
       cursor: pointer;
       padding: 0.95rem 1.2rem;
+      font-family: inherit;
     }
 
     .wa-submit-btn {
@@ -382,6 +448,7 @@
       font-size: 1.02rem;
       cursor: pointer;
       padding: 0.95rem 1.2rem;
+      font-family: inherit;
     }
 
     #statusMsg {
@@ -399,6 +466,7 @@
       border: 1px solid #86efac;
     }
 
+    /* Contact Section */
     .contact-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -430,6 +498,7 @@
       margin-bottom: 0.25rem;
     }
 
+    /* Footer */
     footer {
       background: #0f3f22;
       color: #e5ece7;
@@ -503,6 +572,7 @@
       .hero { padding: 3.2rem 1rem 4rem; }
       .form-wrapper, .contact-card { padding: 1.35rem; }
       .nav-container { justify-content: center; text-align: center; }
+      .amount-box { flex-direction: column; align-items: stretch; }
     }
   </style>
 </head>
@@ -636,7 +706,20 @@
             </div>
             <div>
               <label for="amount">প্রাথমিক সঞ্চয়ের পরিমাণ (ঐচ্ছিক)</label>
-              <input type="text" id="amount" name="amount" placeholder="যেমন: ৫০০ টাকা / ১০০০ টাকা" />
+              <div class="amount-box">
+                <input type="text" id="amount" name="amount" placeholder="যেমন: ৫০০ টাকা / ১০০০ টাকা" />
+                <button type="button" id="toggleSavingCardBtn" class="toggle-card-btn">কার্ড বন্ধ করুন</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="savingCardPanel" class="saving-card-panel">
+            <div class="saving-card-title">প্রাথমিক সঞ্চয় কার্ড নির্বাচন করুন</div>
+            <div class="saving-presets">
+              <button type="button" class="saving-preset" data-val="৫০০ টাকা">৫০০ টাকা</button>
+              <button type="button" class="saving-preset" data-val="১,০০০ টাকা">১,০০০ টাকা</button>
+              <button type="button" class="saving-preset" data-val="২,০০০ টাকা">২,০০০ টাকা</button>
+              <button type="button" class="saving-preset" data-val="৫,০০০ টাকা">৫,০০০ টাকা</button>
             </div>
           </div>
 
@@ -702,12 +785,30 @@
       const form = document.getElementById("memberForm");
       const waBtn = document.getElementById("sendWhatsappBtn");
       const statusMsg = document.getElementById("statusMsg");
+      const toggleBtn = document.getElementById("toggleSavingCardBtn");
+      const cardPanel = document.getElementById("savingCardPanel");
+      const amountInput = document.getElementById("amount");
+      const presets = document.querySelectorAll(".saving-preset");
+
+      toggleBtn.addEventListener("click", function () {
+        const isClosed = cardPanel.classList.toggle("closed");
+        toggleBtn.textContent = isClosed ? "কার্ড খুলুন" : "কার্ড বন্ধ করুন";
+      });
+
+      presets.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const val = btn.getAttribute("data-val");
+          amountInput.value = val;
+          presets.forEach(function (p) { p.classList.remove("active"); });
+          btn.classList.add("active");
+        });
+      });
 
       function buildMessage() {
         const name = document.getElementById("name").value.trim() || "উল্লেখ নেই";
         const phone = document.getElementById("phone").value.trim() || "উল্লেখ নেই";
         const type = document.getElementById("accountType").value;
-        const amount = document.getElementById("amount").value.trim() || "উল্লেখ নেই";
+        const amount = amountInput.value.trim() || "উল্লেখ নেই";
         const note = document.getElementById("note").value.trim() || "নেই";
 
         return (
@@ -715,7 +816,7 @@
           "নাম: " + name + "\n" +
           "মোবাইল: " + phone + "\n" +
           "সেবা: " + type + "\n" +
-          "সঞ্চয়ের পরিমাণ: " + amount + "\n" +
+          "প্রাথমিক সঞ্চয়: " + amount + "\n" +
           "ঠিকানা/মন্তব্য: " + note
         );
       }
@@ -724,10 +825,13 @@
         e.preventDefault();
         const name = document.getElementById("name").value.trim();
         const accountType = document.getElementById("accountType").value;
+        const amount = amountInput.value.trim();
 
         statusMsg.className = "success";
         statusMsg.textContent =
-          "ধন্যবাদ " + name + "! আপনার '" + accountType + "' আবেদনটি প্রস্তুত হয়েছে। চাইলে পাশে থাকা হোয়াটসঅ্যাপ বাটনে চাপ দিয়ে সরাসরি 01811699188 নম্বরে পাঠাতে পারেন।";
+          "ধন্যবাদ " + name + "! আপনার '" + accountType + "'" +
+          (amount ? " (প্রাথমিক সঞ্চয়: " + amount + ")" : "") +
+          " আবেদনটি প্রস্তুত হয়েছে। চাইলে হোয়াটসঅ্যাপ বাটনে চাপ দিয়ে সরাসরি 01811699188 নম্বরে পাঠাতে পারেন।";
       });
 
       waBtn.addEventListener("click", function () {
