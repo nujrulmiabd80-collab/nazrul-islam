@@ -5,6 +5,27 @@ HTML
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>মধুমতি কৃষি সমবায় সমিতি লি: | হাটখোলা বাজার, নেত্রকোনা সদর</title>
+
+  <!-- Google Search Console HTML Tag (আপনার আসল content মানটি এখানে বসান) -->
+  <meta name="google-site-verification" content="আপনার-ভেরিফিকেশন-কোড-এখানে-বসান" />
+
+  <!-- সার্চ ইঞ্জিনের জন্য প্রতিষ্ঠানের অবস্থান ও যোগাযোগের তথ্য -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "মধুমতি কৃষি সমবায় সমিতি লি:",
+    "url": "https://nujrulmiabd80-collab.github.io/nazrul-islam/",
+    "telephone": "+8801811699188",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "হাটখোলা বাজার",
+      "addressLocality": "নেত্রকোনা সদর",
+      "addressCountry": "BD"
+    }
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -434,6 +455,39 @@ HTML
       margin-bottom: 0.25rem;
     }
 
+    .map-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-top: 1.25rem;
+      background: #e9f2ec;
+    }
+
+    .map-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .map-note {
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .map-note a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
     footer {
       background: #0f3f22;
       color: #e5ece7;
@@ -521,7 +575,7 @@ HTML
       <ul class="nav-links">
         <li><a href="#services">সেবাসমূহ</a></li>
         <li><a href="#loan-policy">ঋণনীতি</a></li>
-        <li><a href="#contact">যোগাযোগ</a></li>
+        <li><a href="#contact">যোগাযোগ ও অবস্থান</a></li>
         <li><a href="#apply" class="nav-cta">আবেদন ফর্ম</a></li>
       </ul>
     </div>
@@ -660,7 +714,7 @@ HTML
 
     <section id="contact">
       <div class="section-title">
-        <h2>যোগাযোগের ঠিকানা</h2>
+        <h2>যোগাযোগের ঠিকানা ও অবস্থান</h2>
         <p>যেকোনো তথ্য বা সহায়তার জন্য সরাসরি অফিসে আসুন অথবা হোয়াটসঅ্যাপ ও ফোনে যোগাযোগ করুন।</p>
       </div>
       <div class="contact-card">
@@ -682,6 +736,20 @@ HTML
           <a href="https://wa.me/8801811699188" target="_blank" rel="noopener" class="wa-btn">হোয়াটসঅ্যাপে যোগাযোগ করুন</a>
           <a href="tel:01811699188" class="call-btn" style="border: 1px solid var(--primary);">এখনই কল করুন: 01811699188</a>
         </div>
+
+        <div class="map-wrapper">
+          <iframe
+            src="https://www.google.com/maps?q=Hatkhola+Bazar,+Netrokona+Sadar&output=embed"
+            title="মধুমতি কৃষি সমবায় সমিতি লি: অফিসের মানচিত্র"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="map-note">
+          মানচিত্রে সঠিক পিন দেখতে চাইলে
+          <a href="https://www.google.com/maps/search/?api=1&query=Hatkhola+Bazar,+Netrokona+Sadar" target="_blank" rel="noopener">Google Maps-এ খুলুন</a>।
+        </p>
       </div>
     </section>
   </main>
@@ -776,7 +844,7 @@ HTML
         statusMsg.className = "success";
         statusMsg.textContent =
           "ধন্যবাদ " + name + "! আপনার '" + accountType + "' (" + amount +
-          ") আবেদনটি প্রস্তুত হয়েছে। চাইলে হোয়াটসঅ্যাপ বাটনে চাপ দিয়ে সরাসরি 01811699188 নম্বরে পাঠাতে পারেন।";
+          ") আবেদনটি প্রস্তুত হয়েছে। চাইলে হোয়াটসঅ্যাপ বাটনে চাপ দিয়ে সরাসরি 01811699188 নম্বরে পাঠাতে পারেন।";
       });
 
       waBtn.addEventListener("click", function () {
