@@ -455,15 +455,38 @@ HTML
       margin-bottom: 0.25rem;
     }
 
+    .map-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.7rem 1.3rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .map-panel {
+      display: none;
+      margin-top: 1.25rem;
+      text-align: left;
+    }
+
+    .map-panel.open {
+      display: block;
+    }
+
     .map-wrapper {
       position: relative;
       width: 100%;
-      padding-bottom: 56.25%;
+      padding-bottom: 52%;
       height: 0;
       overflow: hidden;
       border-radius: 14px;
       border: 1px solid var(--border);
-      margin-top: 1.25rem;
       background: #e9f2ec;
     }
 
@@ -477,9 +500,10 @@ HTML
     }
 
     .map-note {
-      margin-top: 0.75rem;
-      font-size: 0.92rem;
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
       color: var(--muted);
+      text-align: center;
     }
 
     .map-note a {
@@ -733,23 +757,32 @@ HTML
           </div>
         </div>
         <div class="footer-actions">
+          <button type="button" id="toggleMapBtn" class="map-btn" aria-expanded="false" aria-controls="mapPanel">
+            📍 ম্যাপ দেখুন
+          </button>
+          <a href="https://www.google.com/maps/search/?api=1&query=Hatkhola+Bazar,+Netrokona+Sadar" target="_blank" rel="noopener" class="call-btn" style="border: 1px solid var(--primary);">
+            Google Maps-এ খুলুন
+          </a>
           <a href="https://wa.me/8801811699188" target="_blank" rel="noopener" class="wa-btn">হোয়াটসঅ্যাপে যোগাযোগ করুন</a>
           <a href="tel:01811699188" class="call-btn" style="border: 1px solid var(--primary);">এখনই কল করুন: 01811699188</a>
         </div>
 
-        <div class="map-wrapper">
-          <iframe
-            src="https://www.google.com/maps?q=Hatkhola+Bazar,+Netrokona+Sadar&output=embed"
-            title="মধুমতি কৃষি সমবায় সমিতি লি: অফিসের মানচিত্র"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen>
-          </iframe>
+        <div id="mapPanel" class="map-panel">
+          <div class="map-wrapper">
+            <iframe
+              id="mapFrame"
+              data-src="https://www.google.com/maps?q=Hatkhola+Bazar,+Netrokona+Sadar&output=embed"
+              title="মধুমতি কৃষি সমবায় সমিতি লি: অফিসের মানচিত্র"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p class="map-note">
+            হাটখোলা বাজার, নেত্রকোনা সদর —
+            <a href="https://www.google.com/maps/search/?api=1&query=Hatkhola+Bazar,+Netrokona+Sadar" target="_blank" rel="noopener">নতুন ট্যাবে ম্যাপ খুলুন</a>
+          </p>
         </div>
-        <p class="map-note">
-          মানচিত্রে সঠিক পিন দেখতে চাইলে
-          <a href="https://www.google.com/maps/search/?api=1&query=Hatkhola+Bazar,+Netrokona+Sadar" target="_blank" rel="noopener">Google Maps-এ খুলুন</a>।
-        </p>
       </div>
     </section>
   </main>
@@ -776,6 +809,9 @@ HTML
       const statusMsg = document.getElementById("statusMsg");
       const accountTypeSelect = document.getElementById("accountType");
       const amountSelect = document.getElementById("amount");
+      const toggleMapBtn = document.getElementById("toggleMapBtn");
+      const mapPanel = document.getElementById("mapPanel");
+      const mapFrame = document.getElementById("mapFrame");
 
       const amountOptionsByType = {
         "দৈনিক DPS": [
@@ -817,6 +853,16 @@ HTML
 
       accountTypeSelect.addEventListener("change", updateAmountOptions);
       updateAmountOptions();
+
+      toggleMapBtn.addEventListener("click", function () {
+        const isOpen = mapPanel.classList.toggle("open");
+        toggleMapBtn.setAttribute("aria-expanded", String(isOpen));
+        toggleMapBtn.textContent = isOpen ? "✕ ম্যাপ লুকান" : "📍 ম্যাপ দেখুন";
+
+        if (isOpen && !mapFrame.src && mapFrame.dataset.src) {
+          mapFrame.src = mapFrame.dataset.src;
+        }
+      });
 
       function buildMessage() {
         const name = document.getElementById("name").value.trim() || "উল্লেখ নেই";
