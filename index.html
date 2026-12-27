@@ -455,61 +455,21 @@ HTML
       margin-bottom: 0.25rem;
     }
 
-    .map-btn {
-      display: inline-block;
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 0.7rem 1.3rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-
-    .map-panel {
-      display: none;
-      margin-top: 1.25rem;
-      text-align: left;
-    }
-
-    .map-panel.open {
-      display: block;
-    }
-
-    .map-wrapper {
-      position: relative;
-      width: 100%;
-      padding-bottom: 52%;
-      height: 0;
+    .mini-map-box {
+      max-width: 520px;
+      margin: 1.25rem auto 0;
+      border-radius: 12px;
       overflow: hidden;
-      border-radius: 14px;
       border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
       background: #e9f2ec;
     }
 
-    .map-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
+    .mini-map-box iframe {
+      display: block;
       width: 100%;
-      height: 100%;
+      height: 230px;
       border: 0;
-    }
-
-    .map-note {
-      margin-top: 0.65rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .map-note a {
-      color: var(--primary);
-      font-weight: 600;
-      text-decoration: underline;
     }
 
     footer {
@@ -585,6 +545,7 @@ HTML
       .hero { padding: 3.2rem 1rem 4rem; }
       .form-wrapper, .contact-card { padding: 1.35rem; }
       .nav-container { justify-content: center; text-align: center; }
+      .mini-map-box iframe { height: 200px; }
     }
   </style>
 </head>
@@ -738,7 +699,7 @@ HTML
 
     <section id="contact">
       <div class="section-title">
-        <h2>যোগাযোগের ঠিকানা ও অবস্থান</h2>
+        <h2>যোগাযোগের ঠিকানা</h2>
         <p>যেকোনো তথ্য বা সহায়তার জন্য সরাসরি অফিসে আসুন অথবা হোয়াটসঅ্যাপ ও ফোনে যোগাযোগ করুন।</p>
       </div>
       <div class="contact-card">
@@ -757,31 +718,18 @@ HTML
           </div>
         </div>
         <div class="footer-actions">
-          <button type="button" id="toggleMapBtn" class="map-btn" aria-expanded="false" aria-controls="mapPanel">
-            📍 ম্যাপ দেখুন
-          </button>
-          <a href="https://www.google.com/maps/search/?api=1&query=Hatkhola+Bazar,+Netrokona+Sadar" target="_blank" rel="noopener" class="call-btn" style="border: 1px solid var(--primary);">
-            Google Maps-এ খুলুন
-          </a>
           <a href="https://wa.me/8801811699188" target="_blank" rel="noopener" class="wa-btn">হোয়াটসঅ্যাপে যোগাযোগ করুন</a>
           <a href="tel:01811699188" class="call-btn" style="border: 1px solid var(--primary);">এখনই কল করুন: 01811699188</a>
         </div>
 
-        <div id="mapPanel" class="map-panel">
-          <div class="map-wrapper">
-            <iframe
-              id="mapFrame"
-              data-src="https://www.google.com/maps?q=Hatkhola+Bazar,+Netrokona+Sadar&output=embed"
-              title="মধুমতি কৃষি সমবায় সমিতি লি: অফিসের মানচিত্র"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen>
-            </iframe>
-          </div>
-          <p class="map-note">
-            হাটখোলা বাজার, নেত্রকোনা সদর —
-            <a href="https://www.google.com/maps/search/?api=1&query=Hatkhola+Bazar,+Netrokona+Sadar" target="_blank" rel="noopener">নতুন ট্যাবে ম্যাপ খুলুন</a>
-          </p>
+        <div class="mini-map-box">
+          <iframe
+            src="https://www.google.com/maps?q=Hatkhola+Bazar,+Netrokona+Sadar&output=embed"
+            title="হাটখোলা বাজার, নেত্রকোনা সদর মানচিত্র"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
         </div>
       </div>
     </section>
@@ -809,9 +757,6 @@ HTML
       const statusMsg = document.getElementById("statusMsg");
       const accountTypeSelect = document.getElementById("accountType");
       const amountSelect = document.getElementById("amount");
-      const toggleMapBtn = document.getElementById("toggleMapBtn");
-      const mapPanel = document.getElementById("mapPanel");
-      const mapFrame = document.getElementById("mapFrame");
 
       const amountOptionsByType = {
         "দৈনিক DPS": [
@@ -853,16 +798,6 @@ HTML
 
       accountTypeSelect.addEventListener("change", updateAmountOptions);
       updateAmountOptions();
-
-      toggleMapBtn.addEventListener("click", function () {
-        const isOpen = mapPanel.classList.toggle("open");
-        toggleMapBtn.setAttribute("aria-expanded", String(isOpen));
-        toggleMapBtn.textContent = isOpen ? "✕ ম্যাপ লুকান" : "📍 ম্যাপ দেখুন";
-
-        if (isOpen && !mapFrame.src && mapFrame.dataset.src) {
-          mapFrame.src = mapFrame.dataset.src;
-        }
-      });
 
       function buildMessage() {
         const name = document.getElementById("name").value.trim() || "উল্লেখ নেই";
